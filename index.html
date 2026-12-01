@@ -371,7 +371,25 @@
         refreshStock();
       });
     });
+    const prixNoel = {
+      qty1: 3.15,
+      qty3: 9.00,
+      qty5: 13.50,
+      qtyPack: 16.20,
+      qtyVin: 8.10
+    };
 
+    for (const [id, prix] of Object.entries(prixNoel)) {
+      const menu = document.getElementById(id);
+      menu.dataset.price = prix.toFixed(2);
+      menu.closest('.product-card').querySelector('.price').textContent =
+        prix.toFixed(2).replace('.', ',') + ' €';
+    }
+
+    document.querySelector('.delivery-info h2').insertAdjacentHTML(
+      'afterend',
+      '<p class="callout"><strong>Offre de Noël : −10 % sur tout le catalogue.</strong> La remise est incluse dans les prix affichés.</p>'
+    );
     buildFlavorGrid();
     updateCounters();
     refreshStock();
